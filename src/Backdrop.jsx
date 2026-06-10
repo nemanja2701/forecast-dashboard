@@ -12,8 +12,9 @@ function makeDotTexture() {
   const ctx = c.getContext("2d");
   const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, "rgba(255,255,255,1)");
-  g.addColorStop(0.25, "rgba(255,221,150,0.85)");
-  g.addColorStop(1, "rgba(255,196,80,0)");
+  g.addColorStop(0.2, "rgba(255,214,130,1)");
+  g.addColorStop(0.5, "rgba(255,190,80,0.55)");
+  g.addColorStop(1, "rgba(255,180,60,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 64, 64);
   const t = new THREE.CanvasTexture(c);
@@ -40,25 +41,25 @@ export default function Backdrop({ reduce = false }) {
     mount.appendChild(renderer.domElement);
 
     // Partikel
-    const N = 110;
+    const N = 140;
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(N * 3);
     const speed = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 150;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 100;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 70;
-      speed[i] = 0.015 + Math.random() * 0.05;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 60;
+      speed[i] = 0.03 + Math.random() * 0.08;
     }
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
 
     const sprite = makeDotTexture();
     const mat = new THREE.PointsMaterial({
-      size: 1.8,
+      size: 2.3,
       map: sprite,
       color: 0xf5b841,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.65,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });

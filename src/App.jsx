@@ -1091,27 +1091,28 @@ function EmptyStateIllustration() {
 const styles = `
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
-html, body, #root { margin:0; min-height:100vh; background:#0d0f14; }
+/* Basis-Dunkel nur auf html (hinter dem z-index:-1 Canvas); body/#root transparent */
+html { background:#0d0f14; }
+html, body, #root { margin:0; min-height:100vh; }
 
 .fc-root{
   --bg:#0d0f14; --panel:#15181f; --panel-2:#1a1e27; --line:rgba(245,222,179,.10);
   --ink:#ece6d8; --muted:#8b8f9a; --amber:#f5b841; --danger:#ff5a52;
   --danger-bg:rgba(255,90,82,.12); --ok:#4fd1c5; --pos:#7ddb8f;
   font-family:'Spline Sans',system-ui,sans-serif;
+  /* transparent lassen, damit das fixe Canvas (z-index:-1) durchscheint.
+     Basis-Dunkel sitzt auf body/#root. Nur der Amber-Schimmer bleibt als Overlay. */
   background:
-    radial-gradient(120% 80% at 100% 0%, rgba(245,184,65,.06), transparent 60%),
-    var(--bg);
+    radial-gradient(120% 80% at 100% 0%, rgba(245,184,65,.06), transparent 60%);
   color:var(--ink); min-height:100vh; padding:22px clamp(14px,3vw,34px) 40px;
   box-sizing:border-box;
 }
 .fc-root *{box-sizing:border-box;}
 .fc-mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;}
 
-/* three.js-Canvas ganz nach hinten */
-.fc-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;}
+/* three.js-Canvas hinter den Content (negativ, sonst killt's die z-index der Dropdowns) */
+.fc-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;}
 .fc-backdrop canvas{display:block;}
-/* Rest drüber */
-.fc-root > *:not(.fc-backdrop){position:relative;z-index:1;}
 
 /* reduced-motion: Dauerschleifen aus */
 @media (prefers-reduced-motion: reduce){
